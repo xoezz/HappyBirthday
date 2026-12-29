@@ -113,36 +113,43 @@ if ('IntersectionObserver' in window) {
 // =================================
 
 const goodbyeButton = document.querySelector('.goodbye-btn');
-
 const goodbyeNote = document.querySelector('.goodbye-note');
 
-let buttonClicked = false;
+if (goodbyeButton && goodbyeNote) {
 
-goodbyeButton.addEventListener('click', () => {
+    goodbyeButton.addEventListener('click', () => {
 
-    if (buttonClicked) return;
+        // Cegah tombol diklik berulang kali
+        if (goodbyeButton.dataset.clicked === 'true') return;
 
-    buttonClicked = true;
+        goodbyeButton.dataset.clicked = 'true';
 
-    goodbyeNote.textContent =
-        "Sending you the biggest hug and lots of love, Natha! 💗";
+        // Tampilkan pesan spesial
+        goodbyeNote.textContent =
+            "Surprise! Sending you the biggest hug and endless love, Natha! I hope you always smile. You deserve the world! 💗";
 
-    goodbyeButton.textContent = "Lots of Love for You! 💖";
+        goodbyeNote.classList.add('show');
 
-    goodbyeButton.style.transform = 'scale(1.08)';
+        // Ubah tulisan tombol
+        goodbyeButton.textContent = "You're So Loved, Natha! 💖";
 
-    // Create extra hearts
+        // Efek tombol membesar
+        goodbyeButton.style.transform = 'scale(1.1)';
 
-    for (let i = 0; i < 25; i++) {
+        // Hujan hati
+        for (let i = 0; i < 40; i++) {
+            setTimeout(() => {
 
+                createHeart();
+
+            }, i * 100);
+        }
+
+        // Kembalikan ukuran tombol
         setTimeout(() => {
-            createHeart();
-        }, i * 100);
+            goodbyeButton.style.transform = 'scale(1)';
+        }, 400);
 
-    }
+    });
 
-    setTimeout(() => {
-        goodbyeButton.style.transform = 'scale(1)';
-    }, 500);
-
-});
+}

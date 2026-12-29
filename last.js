@@ -126,7 +126,7 @@ if (goodbyeButton && goodbyeNote) {
 
         // Tampilkan pesan spesial
         goodbyeNote.textContent =
-            "Surprise! Sending you the biggest hug and endless love, Natha! I hope you always smile. You deserve the world! 💗";
+            "Surprisee! Sending youu thee biggestt hug and endless lovee saayaangg! I hope youu always smilee. Youuu deservee the world saayaangg! 💗";
 
         goodbyeNote.classList.add('show');
 

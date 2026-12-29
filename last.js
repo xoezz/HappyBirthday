@@ -153,3 +153,65 @@ if (goodbyeButton && goodbyeNote) {
     });
 
 }
+
+
+/* TYPING EFFECT: MEMORY CONTENT BERURUTAN */
+function typeMemoryText(element, speed = 35) {
+    if (!element) return Promise.resolve();
+
+    const fullText = element.textContent.trim();
+    element.textContent = "";
+
+    return new Promise(resolve => {
+        let index = 0;
+
+        function typing() {
+            if (index < fullText.length) {
+                element.textContent += fullText.charAt(index);
+                index++;
+
+                setTimeout(typing, speed);
+            } else {
+                resolve();
+            }
+        }
+
+        typing();
+    });
+}
+
+async function startMemoryTyping() {
+    const memories = document.querySelectorAll(".memory-card");
+
+    for (const memory of memories) {
+        const date = memory.querySelector(".memory-date");
+        const heading = memory.querySelector("h3");
+        const paragraph = memory.querySelector("p");
+
+        // Ketik tanggal terlebih dahulu
+        await typeMemoryText(date, 45);
+
+        // Kemudian ketik judul
+        await typeMemoryText(heading, 65);
+
+        // Terakhir ketik isi cerita
+        await typeMemoryText(paragraph, 30);
+
+        // Jeda sebelum memori berikutnya
+        await new Promise(resolve => setTimeout(resolve, 700));
+    }
+}
+
+// Mulai ketika bagian memori terlihat
+const memorySection = document.querySelector(".memory-section");
+
+if (memorySection) {
+    const memoryObserver = new IntersectionObserver(entries => {
+        if (entries[0].isIntersecting) {
+            memoryObserver.disconnect();
+            startMemoryTyping();
+        }
+    }, { threshold: 0.15 });
+
+    memoryObserver.observe(memorySection);
+}

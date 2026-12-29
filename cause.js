@@ -1,4 +1,38 @@
 
+/* TYPING EFFECT UNTUK JUDUL DAN INTRO */
+function typeText(element, text, speed, callback) {
+    if (!element) return;
+
+    element.textContent = "";
+    let index = 0;
+
+    function typing() {
+        if (index < text.length) {
+            element.textContent += text.charAt(index);
+            index++;
+            setTimeout(typing, speed);
+        } else if (callback) {
+            callback();
+        }
+    }
+
+    typing();
+}
+
+window.addEventListener("load", () => {
+    const title = document.querySelector("h1");
+    const intro = document.querySelector(".intro-text");
+
+    const titleText = "Happy Birthday Sayangkuuu 💖";
+    const introText = "Inii beberapaa alasaan kenapaa kamuu special bangeet sayaang";
+
+    // Judul diketik terlebih dahulu
+    typeText(title, titleText, 75, () => {
+        // Setelah judul selesai, intro mulai diketik
+        typeText(intro, introText, 45);
+    });
+});
+
 // Reasons database for Natha
 const reasons = [
     {

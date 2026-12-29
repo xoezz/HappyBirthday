@@ -155,54 +155,68 @@ if (goodbyeButton && goodbyeNote) {
 }
 
 
-/* TYPING EFFECT: MEMORY CONTENT BERURUTAN */
-function typeMemoryText(element, speed = 35) {
-    if (!element) return Promise.resolve();
 
-    const fullText = element.textContent.trim();
-    element.textContent = "";
-
-    return new Promise(resolve => {
-        let index = 0;
-
-        function typing() {
-            if (index < fullText.length) {
-                element.textContent += fullText.charAt(index);
-                index++;
-
-                setTimeout(typing, speed);
-            } else {
-                resolve();
-            }
-        }
-
-        typing();
-    });
-}
+/* MEMORY TYPING EFFECT BERURUTAN */
 
 async function startMemoryTyping() {
     const memories = document.querySelectorAll(".memory-card");
 
-    for (const memory of memories) {
+    // Simpan semua teks asli terlebih dahulu
+    const memoryTexts = [];
+
+    memories.forEach(memory => {
         const date = memory.querySelector(".memory-date");
         const heading = memory.querySelector("h3");
         const paragraph = memory.querySelector("p");
 
-        // Ketik tanggal terlebih dahulu
-        await typeMemoryText(date, 45);
+        memoryTexts.push({
+            date: date.textContent.trim(),
+            heading: heading.textContent.trim(),
+            paragraph: paragraph.textContent.trim()
+        });
 
-        // Kemudian ketik judul
-        await typeMemoryText(heading, 65);
+        // Kosongkan semua teks sebelum animasi dimulai
+        date.textContent = "";
+        heading.textContent = "";
+        paragraph.textContent = "";
+    });
 
-        // Terakhir ketik isi cerita
-        await typeMemoryText(paragraph, 30);
+    // Efek mengetik
+    function typeText(element, text, speed) {
+        return new Promise(resolve => {
+            let index = 0;
 
-        // Jeda sebelum memori berikutnya
-        await new Promise(resolve => setTimeout(resolve, 700));
+            function typing() {
+                if (index < text.length) {
+                    element.textContent += text.charAt(index);
+                    index++;
+                    setTimeout(typing, speed);
+                } else {
+                    resolve();
+                }
+            }
+
+            typing();
+        });
+    }
+
+    // Ketik setiap memori secara berurutan
+    for (let i = 0; i < memories.length; i++) {
+        const memory = memories[i];
+
+        const date = memory.querySelector(".memory-date");
+        const heading = memory.querySelector("h3");
+        const paragraph = memory.querySelector("p");
+
+        await typeText(date, memoryTexts[i].date, 40);
+        await typeText(heading, memoryTexts[i].heading, 60);
+        await typeText(paragraph, memoryTexts[i].paragraph, 30);
+
+        await new Promise(resolve => setTimeout(resolve, 600));
     }
 }
 
-// Mulai ketika bagian memori terlihat
+/* MULAI SAAT BAGIAN MEMORY TERLIHAT */
 const memorySection = document.querySelector(".memory-section");
 
 if (memorySection) {

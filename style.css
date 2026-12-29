@@ -321,3 +321,16 @@ h1 span {
 .music-button:hover {
     transform: scale(1.08);
 }
+
+
+/* SEMBUNYIKAN SEMUA ELEMEN SEBELUM TYPING */
+.top-decoration,
+.heart-decoration,
+h1,
+.divider,
+.greeting,
+.subtitle,
+.cta-button,
+.bottom-decoration {
+    visibility: hidden;
+}

@@ -11,6 +11,8 @@ const heartEmojis = [
 
 function createHeart() {
 
+    if (!heartContainer) return;
+
     const heart = document.createElement('div');
 
     heart.className = 'heart';
@@ -44,6 +46,8 @@ const sparkleContainer = document.querySelector('.magic-sparkles');
 
 function createSparkle() {
 
+    if (!sparkleContainer) return;
+
     const sparkle = document.createElement('div');
 
     sparkle.className = 'sparkle';
@@ -61,11 +65,12 @@ function createSparkle() {
         Math.random() * 3 + 's';
 
     sparkleContainer.appendChild(sparkle);
-
 }
 
-for (let i = 0; i < 35; i++) {
-    createSparkle();
+if (sparkleContainer) {
+    for (let i = 0; i < 35; i++) {
+        createSparkle();
+    }
 }
 
 
@@ -83,10 +88,14 @@ if ('IntersectionObserver' in window) {
 
             if (entry.isIntersecting) {
 
+                // Jangan tampilkan final message sebelum waktunya
+                if (entry.target.classList.contains('final-message')) {
+                    return;
+                }
+
                 entry.target.classList.add('visible');
 
                 observer.unobserve(entry.target);
-
             }
 
         });
@@ -102,8 +111,151 @@ if ('IntersectionObserver' in window) {
 } else {
 
     revealElements.forEach(element => {
-        element.classList.add('visible');
+
+        if (!element.classList.contains('final-message')) {
+            element.classList.add('visible');
+        }
+
     });
+
+}
+
+
+// =================================
+// MEMORY TYPING EFFECT BERURUTAN
+// =================================
+
+async function startMemoryTyping() {
+
+    const memories = document.querySelectorAll('.memory-card');
+
+    const finalMessage = document.querySelector('.final-message');
+
+    const memoryTexts = [];
+
+    // Simpan semua teks asli dan kosongkan seluruh memori
+    memories.forEach(memory => {
+
+        const date = memory.querySelector('.memory-date');
+        const heading = memory.querySelector('h3');
+        const paragraph = memory.querySelector('p');
+
+        memoryTexts.push({
+            date: date.textContent.trim(),
+            heading: heading.textContent.trim(),
+            paragraph: paragraph.textContent.trim()
+        });
+
+        date.textContent = '';
+        heading.textContent = '';
+        paragraph.textContent = '';
+
+    });
+
+    // Sembunyikan final message sampai semua memori selesai
+    if (finalMessage) {
+        finalMessage.classList.remove('visible');
+        finalMessage.classList.remove('show-message');
+    }
+
+    // Fungsi mengetik teks
+    function typeText(element, text, speed) {
+
+        return new Promise(resolve => {
+
+            let index = 0;
+
+            function typing() {
+
+                if (index < text.length) {
+
+                    element.textContent += text.charAt(index);
+
+                    index++;
+
+                    setTimeout(typing, speed);
+
+                } else {
+
+                    resolve();
+
+                }
+
+            }
+
+            typing();
+
+        });
+
+    }
+
+    // Ketik memori satu per satu
+    for (let i = 0; i < memories.length; i++) {
+
+        const memory = memories[i];
+
+        const date = memory.querySelector('.memory-date');
+        const heading = memory.querySelector('h3');
+        const paragraph = memory.querySelector('p');
+
+        // Tanggal
+        await typeText(date, memoryTexts[i].date, 40);
+
+        // Judul
+        await typeText(heading, memoryTexts[i].heading, 60);
+
+        // Isi cerita
+        await typeText(paragraph, memoryTexts[i].paragraph, 30);
+
+        // Jeda sebelum memori berikutnya
+        await new Promise(resolve => setTimeout(resolve, 600));
+
+    }
+
+    // =================================
+    // SEMUA MEMORI SELESAI
+    // TAMPILKAN FINAL MESSAGE
+    // =================================
+
+    await new Promise(resolve => setTimeout(resolve, 700));
+
+    if (finalMessage) {
+
+        finalMessage.classList.add('visible');
+        finalMessage.classList.add('show-message');
+
+    }
+
+}
+
+
+// =================================
+// MULAI TYPING SAAT MEMORY TERLIHAT
+// =================================
+
+const memorySection = document.querySelector('.memory-section');
+
+if (memorySection) {
+
+    const memoryObserver = new IntersectionObserver(entries => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                memoryObserver.disconnect();
+
+                startMemoryTyping();
+
+            }
+
+        });
+
+    }, {
+        threshold: 0.15
+    });
+
+    memoryObserver.observe(memorySection);
 
 }
 
@@ -113,6 +265,7 @@ if ('IntersectionObserver' in window) {
 // =================================
 
 const goodbyeButton = document.querySelector('.goodbye-btn');
+
 const goodbyeNote = document.querySelector('.goodbye-note');
 
 if (goodbyeButton && goodbyeNote) {
@@ -131,18 +284,19 @@ if (goodbyeButton && goodbyeNote) {
         goodbyeNote.classList.add('show');
 
         // Ubah tulisan tombol
-        goodbyeButton.textContent = "You're So Loved saayaangg! 💖";
+        goodbyeButton.textContent =
+            "You're So Loved saayaangg! 💖";
 
         // Efek tombol membesar
         goodbyeButton.style.transform = 'scale(1.1)';
 
         // Hujan hati
         for (let i = 0; i < 40; i++) {
+
             setTimeout(() => {
-
                 createHeart();
-
             }, i * 100);
+
         }
 
         // Kembalikan ukuran tombol
@@ -152,80 +306,4 @@ if (goodbyeButton && goodbyeNote) {
 
     });
 
-}
-
-
-
-/* MEMORY TYPING EFFECT BERURUTAN */
-
-async function startMemoryTyping() {
-    const memories = document.querySelectorAll(".memory-card");
-
-    // Simpan semua teks asli terlebih dahulu
-    const memoryTexts = [];
-
-    memories.forEach(memory => {
-        const date = memory.querySelector(".memory-date");
-        const heading = memory.querySelector("h3");
-        const paragraph = memory.querySelector("p");
-
-        memoryTexts.push({
-            date: date.textContent.trim(),
-            heading: heading.textContent.trim(),
-            paragraph: paragraph.textContent.trim()
-        });
-
-        // Kosongkan semua teks sebelum animasi dimulai
-        date.textContent = "";
-        heading.textContent = "";
-        paragraph.textContent = "";
-    });
-
-    // Efek mengetik
-    function typeText(element, text, speed) {
-        return new Promise(resolve => {
-            let index = 0;
-
-            function typing() {
-                if (index < text.length) {
-                    element.textContent += text.charAt(index);
-                    index++;
-                    setTimeout(typing, speed);
-                } else {
-                    resolve();
-                }
-            }
-
-            typing();
-        });
-    }
-
-    // Ketik setiap memori secara berurutan
-    for (let i = 0; i < memories.length; i++) {
-        const memory = memories[i];
-
-        const date = memory.querySelector(".memory-date");
-        const heading = memory.querySelector("h3");
-        const paragraph = memory.querySelector("p");
-
-        await typeText(date, memoryTexts[i].date, 40);
-        await typeText(heading, memoryTexts[i].heading, 60);
-        await typeText(paragraph, memoryTexts[i].paragraph, 30);
-
-        await new Promise(resolve => setTimeout(resolve, 600));
-    }
-}
-
-/* MULAI SAAT BAGIAN MEMORY TERLIHAT */
-const memorySection = document.querySelector(".memory-section");
-
-if (memorySection) {
-    const memoryObserver = new IntersectionObserver(entries => {
-        if (entries[0].isIntersecting) {
-            memoryObserver.disconnect();
-            startMemoryTyping();
-        }
-    }, { threshold: 0.15 });
-
-    memoryObserver.observe(memorySection);
 }

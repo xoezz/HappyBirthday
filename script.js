@@ -13,7 +13,7 @@ if (window.matchMedia('(hover: hover)').matches) {
 /* TYPING EFFECT */
 
 const greetingText =
-    ""Haloo Sayangkuuu! Kenapa sih kamuu gemesiin banget, cantikk banget, lucuu banget, baiikk banget, sabaar bangeet,sempurnaa banget siii?! 
+    ""Haloo Sayangkuuu! Kenapa kamuu sempurnaa banget siii?! 
     Pokoknyaa kamuu berhak dapet semuaa kasih sayaang di duniaa inii sayaangg, titik!"! 💖";
 
 const greetingElement = document.querySelector('.greeting');

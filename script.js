@@ -129,7 +129,8 @@ async function startTypingSequence() {
         greeting.textContent = '';
         greeting.style.visibility = 'visible';
 
-        const greetingText = `Haloo Sayangkuuu! Kenapa kamuu sempurnaa banget siii?!
+        const greetingText = `Haloo Sayangkuuu! Kenapa kamuu cantiik bangeett, lucuu bangeett, gemees bangeett, 
+        baiik bangeett, sabaar bangeett, sempurnaa banget siii?! Akuu sayaangg kamuu bangeettt sayaangg.
 Pokoknyaa kamuu berhak dapet semuaa kasih sayaang di duniaa inii sayaangg, titik! 💖`;
 
         for (const character of greetingText) {

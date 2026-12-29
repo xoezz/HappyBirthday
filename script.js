@@ -13,7 +13,8 @@ if (window.matchMedia('(hover: hover)').matches) {
 /* TYPING EFFECT */
 
 const greetingText =
-    "Hey Natha! You're the most adorable person ever. You deserve all the love in the world! 💖";
+    ""Haloo Sayangkuuu! Kenapa sih kamuu gemesiin banget, cantikk banget, lucuu banget, baiikk banget, sabaar bangeet,sempurnaa banget siii?! 
+    Pokoknyaa kamuu berhak dapet semuaa kasih sayaang di duniaa inii sayaangg, titik!"! 💖";
 
 const greetingElement = document.querySelector('.greeting');
 

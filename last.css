@@ -503,3 +503,29 @@ footer {
         transform: translateY(0);
     }
 }
+
+
+.birthday-letter {
+    max-width: 750px;
+    margin: 30px auto;
+    text-align: left;
+    line-height: 2;
+}
+
+.birthday-letter p {
+    margin-bottom: 24px;
+    font-size: 15px;
+    color: #6d5360;
+}
+
+@media (max-width: 600px) {
+    .birthday-letter {
+        margin: 24px auto;
+        line-height: 1.9;
+    }
+
+    .birthday-letter p {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+}

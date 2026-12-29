@@ -3,7 +3,7 @@
 
 const cursor = document.querySelector('.cursor');
 
-if (window.matchMedia('(hover: hover)').matches) {
+if (cursor && window.matchMedia('(hover: hover)').matches) {
     document.addEventListener('mousemove', (e) => {
         cursor.style.left = e.clientX + 'px';
         cursor.style.top = e.clientY + 'px';
@@ -12,19 +12,16 @@ if (window.matchMedia('(hover: hover)').matches) {
 
 /* TYPING EFFECT */
 
-const greetingText =
-    ""Haloo Sayangkuuu! Kenapa kamuu sempurnaa banget siii?! 
-    Pokoknyaa kamuu berhak dapet semuaa kasih sayaang di duniaa inii sayaangg, titik!"! 💖";
+const greetingText = `Haloo Sayangkuuu! Kenapa kamuu sempurnaa banget siii?!
+Pokoknyaa kamuu berhak dapet semuaa kasih sayaang di duniaa inii sayaangg, titik! 💖`;
 
 const greetingElement = document.querySelector('.greeting');
 
 let charIndex = 0;
 
 function typeGreeting() {
-    if (charIndex < greetingText.length) {
-        greetingElement.textContent +=
-            greetingText.charAt(charIndex);
-
+    if (greetingElement && charIndex < greetingText.length) {
+        greetingElement.textContent += greetingText.charAt(charIndex);
         charIndex++;
 
         setTimeout(typeGreeting, 65);
@@ -44,7 +41,6 @@ const floatingElements = [
 ];
 
 function createFloating() {
-
     const element = document.createElement('div');
 
     element.className = 'floating';
@@ -55,7 +51,6 @@ function createFloating() {
         ];
 
     element.style.left = Math.random() * 100 + 'vw';
-
     element.style.top = '100vh';
 
     element.style.fontSize =
@@ -64,25 +59,17 @@ function createFloating() {
     document.body.appendChild(element);
 
     gsap.to(element, {
-
         y: -window.innerHeight - 100,
-
         x: Math.random() * 150 - 75,
-
         rotation: Math.random() * 360,
-
         duration: Math.random() * 5 + 5,
-
         opacity: 0.9,
-
         ease: "none",
 
         onComplete: () => {
             element.remove();
         }
-
     });
-
 }
 
 /* INITIALIZE ANIMATIONS */
@@ -90,7 +77,6 @@ function createFloating() {
 window.addEventListener('load', () => {
 
     // TITLE ANIMATION
-
     gsap.to('h1', {
         opacity: 1,
         duration: 1.5,
@@ -99,7 +85,6 @@ window.addEventListener('load', () => {
     });
 
     // HEART ANIMATION
-
     gsap.from('.heart-decoration', {
         scale: 0,
         duration: 1,
@@ -107,7 +92,6 @@ window.addEventListener('load', () => {
     });
 
     // BUTTON ANIMATION
-
     gsap.to('.cta-button', {
         opacity: 1,
         duration: 1.5,
@@ -117,11 +101,9 @@ window.addEventListener('load', () => {
     });
 
     // TYPING EFFECT
-
     typeGreeting();
 
     // FLOATING EMOJIS
-
     setInterval(createFloating, 700);
 
 });
@@ -131,21 +113,17 @@ window.addEventListener('load', () => {
 document.querySelectorAll('.cta-button').forEach(button => {
 
     button.addEventListener('mouseenter', () => {
-
         gsap.to(button, {
             scale: 1.08,
             duration: 0.3
         });
-
     });
 
     button.addEventListener('mouseleave', () => {
-
         gsap.to(button, {
             scale: 1,
             duration: 0.3
         });
-
     });
 
     /* PAGE TRANSITION */
@@ -155,17 +133,12 @@ document.querySelectorAll('.cta-button').forEach(button => {
         button.disabled = true;
 
         gsap.to('body', {
-
             opacity: 0,
-
             duration: 0.8,
 
             onComplete: () => {
-
                 window.location.href = 'cause.html';
-
             }
-
         });
 
     });

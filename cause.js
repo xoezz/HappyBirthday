@@ -32,14 +32,16 @@ const reasonsContainer = document.getElementById('reasons-container');
 const shuffleButton = document.querySelector('.shuffle-button');
 const reasonCounter = document.querySelector('.reason-counter');
 
-// Create reason card
+// Create reason card with typing effect
 function createReasonCard(reason) {
     const card = document.createElement('div');
     card.className = 'reason-card';
 
     const text = document.createElement('div');
     text.className = 'reason-text';
-    text.textContent = `${reason.emoji} ${reason.text}`;
+
+    const fullText = `${reason.emoji} ${reason.text}`;
+    let charIndex = 0;
 
     const gifOverlay = document.createElement('div');
     gifOverlay.className = 'gif-overlay';
@@ -59,6 +61,18 @@ function createReasonCard(reason) {
         duration: 0.7,
         ease: "back.out(1.5)"
     });
+
+    // Typing animation
+    function typeText() {
+        if (charIndex < fullText.length) {
+            text.textContent += fullText.charAt(charIndex);
+            charIndex++;
+
+            setTimeout(typeText, 40);
+        }
+    }
+
+    typeText();
 
     return card;
 }
@@ -122,9 +136,12 @@ function displayNewReason() {
         });
     }
 
+    // Tunggu sampai animasi mengetik selesai
+    const typingDuration = `${reason.emoji} ${reason.text}`.length * 40;
+
     setTimeout(() => {
         isTransitioning = false;
-    }, 700);
+    }, typingDuration + 700);
 }
 
 // Floating decorations

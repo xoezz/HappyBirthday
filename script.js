@@ -12,7 +12,7 @@ if (cursor && window.matchMedia('(hover: hover)').matches) {
 
 /* TYPING EFFECT */
 
-const greetingText = `Haloo Sayangkuuu! Kenapa kamuu sempurnaa banget siii?!
+const greetingText = `Haloo Sayangkuuu! Kenapa kamuu cantiik banget, lucuu banget, gemees bangeet, baiik bangeet, sabaar bangeett, sempurnaa banget siii?! Aku sayaaang kamuuuu bangeettt.
 Pokoknyaa kamuu berhak dapet semuaa kasih sayaang di duniaa inii sayaangg, titik! 💖`;
 
 const greetingElement = document.querySelector('.greeting');

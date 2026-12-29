@@ -471,3 +471,11 @@ footer {
 .music-button:hover {
     transform: scale(1.08);
 }
+
+
+/* MEMORY TYPING EFFECT */
+.memory-content .memory-date,
+.memory-content h3,
+.memory-content p {
+    white-space: pre-wrap;
+}

@@ -322,3 +322,10 @@ h1 {
 .music-button:hover {
     transform: scale(1.08);
 }
+
+
+/* TYPING EFFECT: JUDUL DAN INTRO */
+h1,
+.intro-text {
+    min-height: 1.5em;
+}

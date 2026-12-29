@@ -2,22 +2,22 @@
 // Reasons database for Natha
 const reasons = [
     {
-        text: "You are such a kind and wonderful person. You deserve all the happiness in this world. 💖",
+        text: "Kamuu itu orang yang baiik samaa hebaat banget. Kamuu layak ngerasain semuaa kebahagiaan di dunia inii sayaang. 💖",
         emoji: "🌷",
         gif: "gif1.gif"
     },
     {
-        text: "Your smile can make an ordinary day feel a little more magical. Never stop smiling! 💗",
+        text: "Senyummuu bisa bikin harikuu yang biasa ajaa inii jadi kerasa jauh lebih spesial tauuu. Jangan pernah berhenti senyum, yaa sayaangkuuu! 💗",
         emoji: "✨",
         gif: "gif2.gif"
     },
     {
-        text: "You deserve beautiful moments, endless laughter, and all the love your heart can hold. 🌸",
+        text: "Kamuu pantes bangeet dapetin momen-momen indaah, seneeng yang nggak ada habisnyaa, samaa semua rasaa sayaangg darii oraangg yaang kamuu sayaangg. 🌸",
         emoji: "💕",
         gif: "gif1.gif"
     },
     {
-        text: "Keep being the amazing Natha that you are. The world is brighter with you in it! 🥳",
+        text: "Tetap jadii Nathaa yang luar biasaa kayak sekarang, yaaa cantiikk. Duniaakuu rasanyaa jauh lebih ceraahh bangeet sejak ada kamuu sayaangg! 🥳",
         emoji: "🦋",
         gif: "gif2.gif"
     }

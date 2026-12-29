@@ -131,7 +131,7 @@ if (goodbyeButton && goodbyeNote) {
         goodbyeNote.classList.add('show');
 
         // Ubah tulisan tombol
-        goodbyeButton.textContent = "You're So Loved, Natha! 💖";
+        goodbyeButton.textContent = "You're So Loved saayaangg! 💖";
 
         // Efek tombol membesar
         goodbyeButton.style.transform = 'scale(1.1)';

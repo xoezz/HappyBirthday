@@ -479,3 +479,27 @@ footer {
 .memory-content p {
     white-space: pre-wrap;
 }
+
+
+/* FINAL MESSAGE: SEMBUNYI SEBELUM SEMUA MEMORI SELESAI */
+.final-message {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(40px);
+}
+
+.final-message.show-message {
+    visibility: visible;
+    animation: finalMessageAppear 1.2s ease forwards;
+}
+
+@keyframes finalMessageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

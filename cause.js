@@ -1,55 +1,63 @@
- // Reasons database
- const reasons = [
-    { 
-        text: "You’re such a kind and wonderful person, and I feel lucky to share such a good bond with you. 💖", 
-        emoji: "🌟",
+
+// Reasons database for Natha
+const reasons = [
+    {
+        text: "You are such a kind and wonderful person. You deserve all the happiness in this world. 💖",
+        emoji: "🌷",
         gif: "gif1.gif"
     },
-    { 
-        text: "May your day be filled with love, laughter, and endless joy. 🌸 ", 
-        emoji: "💗",
+    {
+        text: "Your smile can make an ordinary day feel a little more magical. Never stop smiling! 💗",
+        emoji: "✨",
         gif: "gif2.gif"
     },
-    { 
-        text: "Wishing you success, happiness, and everything your heart desires. ✨ ", 
+    {
+        text: "You deserve beautiful moments, endless laughter, and all the love your heart can hold. 🌸",
         emoji: "💕",
         gif: "gif1.gif"
     },
-    { 
-        text: "Stay the amazing girl you are—always spreading positivity around. Have the happiest year ahead! 🥳 ", 
-        emoji: "🌟",
+    {
+        text: "Keep being the amazing Natha that you are. The world is brighter with you in it! 🥳",
+        emoji: "🦋",
         gif: "gif2.gif"
     }
 ];
 
 // State management
 let currentReasonIndex = 0;
+let isTransitioning = false;
+let storyMode = false;
+
 const reasonsContainer = document.getElementById('reasons-container');
 const shuffleButton = document.querySelector('.shuffle-button');
 const reasonCounter = document.querySelector('.reason-counter');
-let isTransitioning = false;
 
-// Create reason card with gif
+// Create reason card
 function createReasonCard(reason) {
     const card = document.createElement('div');
     card.className = 'reason-card';
-    
+
     const text = document.createElement('div');
     text.className = 'reason-text';
-    text.innerHTML = `${reason.emoji} ${reason.text}`;
-    
+    text.textContent = `${reason.emoji} ${reason.text}`;
+
     const gifOverlay = document.createElement('div');
     gifOverlay.className = 'gif-overlay';
-    gifOverlay.innerHTML = `<img src="${reason.gif}" alt="Friendship Memory">`;
-    
+
+    const gifImage = document.createElement('img');
+    gifImage.src = reason.gif;
+    gifImage.alt = 'A little birthday surprise';
+
+    gifOverlay.appendChild(gifImage);
+
     card.appendChild(text);
     card.appendChild(gifOverlay);
-    
+
     gsap.from(card, {
         opacity: 0,
         y: 50,
-        duration: 0.5,
-        ease: "back.out"
+        duration: 0.7,
+        ease: "back.out(1.5)"
     });
 
     return card;
@@ -57,86 +65,126 @@ function createReasonCard(reason) {
 
 // Display new reason
 function displayNewReason() {
-    if (isTransitioning) return;
+    if (isTransitioning || storyMode) return;
+
+    if (currentReasonIndex >= reasons.length) {
+        return;
+    }
+
     isTransitioning = true;
 
-    if (currentReasonIndex < reasons.length) {
-        const card = createReasonCard(reasons[currentReasonIndex]);
-        reasonsContainer.appendChild(card);
-        
-        // Update counter
-        reasonCounter.textContent = `Reason ${currentReasonIndex + 1} of ${reasons.length}`;
-        
-        currentReasonIndex++;
+    const reason = reasons[currentReasonIndex];
+    const card = createReasonCard(reason);
 
-        // Check if we should transform the button
-        if (currentReasonIndex === reasons.length) {
-            gsap.to(shuffleButton, {
-                scale: 1.1,
-                duration: 0.5,
-                ease: "elastic.out",
-                onComplete: () => {
-                    shuffleButton.textContent = "Enter Our Storylane 💫";
-                    shuffleButton.classList.add('story-mode');
-                    shuffleButton.addEventListener('click', () => {
-                        gsap.to('body', {
-                            opacity: 0,
-                            duration: 1,
-                            onComplete: () => {
-                                window.location.href = 'last.html'; // Replace with the actual URL of the next page
-                            }
-                        });
-                    });
-                }
-            });
-        }
+    reasonsContainer.appendChild(card);
 
-        // Create floating elements
-        createFloatingElement();
-        
-        setTimeout(() => {
-            isTransitioning = false;
-        }, 500);
-    } else {
-        // Handle navigation to new page or section
-        window.location.href = "#storylane";
-        // Or trigger your next page functionality
+    reasonCounter.textContent =
+        `Reason ${currentReasonIndex + 1} of ${reasons.length} ♡`;
+
+    currentReasonIndex++;
+
+    createFloatingElement();
+
+    // Show ending section after all reasons
+    if (currentReasonIndex === reasons.length) {
+        storyMode = true;
+
+        shuffleButton.textContent = "Enter Our Storylane 💫";
+        shuffleButton.classList.add('story-mode');
+
+        gsap.to(shuffleButton, {
+            scale: 1.1,
+            duration: 0.5,
+            ease: "elastic.out"
+        });
+
+        const teddy = document.querySelector('.teddy-hug');
+        const endingText = document.querySelector('.ending-text');
+        const endingSubtext = document.querySelector('.ending-subtext');
+
+        gsap.to(teddy, {
+            scale: 1,
+            duration: 1,
+            ease: "elastic.out(1, 0.5)"
+        });
+
+        gsap.to(endingText, {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            delay: 0.3
+        });
+
+        gsap.to(endingSubtext, {
+            opacity: 1,
+            duration: 1,
+            delay: 0.8
+        });
     }
+
+    setTimeout(() => {
+        isTransitioning = false;
+    }, 700);
 }
 
-// Initialize button click
+// Floating decorations
+function createFloatingElement() {
+    const elements = ['🌸', '✨', '💖', '🦋', '💕', '💗'];
+
+    const element = document.createElement('div');
+    element.className = 'floating';
+
+    element.textContent =
+        elements[Math.floor(Math.random() * elements.length)];
+
+    element.style.left = Math.random() * window.innerWidth + 'px';
+    element.style.top = window.innerHeight + 'px';
+    element.style.fontSize = (Math.random() * 20 + 15) + 'px';
+
+    document.body.appendChild(element);
+
+    gsap.to(element, {
+        y: -window.innerHeight - 100,
+        x: Math.random() * 100 - 50,
+        rotation: Math.random() * 360,
+        duration: Math.random() * 5 + 5,
+        opacity: 0,
+        ease: "none",
+        onComplete: () => element.remove()
+    });
+}
+
+// Button interaction
 shuffleButton.addEventListener('click', () => {
+
+    if (storyMode) {
+        gsap.to('body', {
+            opacity: 0,
+            duration: 1,
+            onComplete: () => {
+                window.location.href = 'last.html';
+            }
+        });
+
+        return;
+    }
+
     gsap.to(shuffleButton, {
         scale: 0.9,
         duration: 0.1,
         yoyo: true,
         repeat: 1
     });
+
     displayNewReason();
 });
 
-// Floating elements function (same as before)
-function createFloatingElement() {
-    const elements = ['🌸', '✨', '💖', '🦋', '⭐'];
-    const element = document.createElement('div');
-    element.className = 'floating';
-    element.textContent = elements[Math.floor(Math.random() * elements.length)];
-    element.style.left = Math.random() * window.innerWidth + 'px';
-    element.style.top = Math.random() * window.innerHeight + 'px';
-    element.style.fontSize = (Math.random() * 20 + 10) + 'px';
-    document.body.appendChild(element);
-
-    gsap.to(element, {
-        y: -500,
-        duration: Math.random() * 10 + 10,
-        opacity: 0,
-        onComplete: () => element.remove()
-    });
-}
-
-// Custom cursor (same as before)
+// Custom heart cursor
 const cursor = document.querySelector('.custom-cursor');
+
 document.addEventListener('mousemove', (e) => {
+    if (!cursor) return;
+
     gsap.to(cursor, {
         x: e.clientX - 15,
         y: e.clientY - 15,
@@ -144,5 +192,5 @@ document.addEventListener('mousemove', (e) => {
     });
 });
 
-// Create initial floating elements
-setInterval(createFloatingElement, 2000);
+// Floating elements periodically
+setInterval(createFloatingElement, 2500);
